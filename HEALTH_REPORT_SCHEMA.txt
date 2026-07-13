@@ -1,0 +1,227 @@
+Health Report JSON Schema Reference
+Schema version: 1.0
+
+This file documents the stable health_report.json structure produced by:
+
+  python3 main.py --output-dir output
+
+The report is designed for a health dashboard. Common-user fields are kept near
+the top of each section, and technical fields remain predictable for rendering
+tables and status cards.
+
+Top-level fields
+----------------
+
+{
+  "schema_version": "1.0",
+  "report_time": "ISO-8601 local timestamp string",
+  "hostname": "string",
+  "summary": Summary,
+  "cpu_health": CpuHealth,
+  "ram_health": RamHealth,
+  "disk_health": DiskHealth,
+  "network_health": NetworkHealth,
+  "services_health": ServicesHealth,
+  "heavy_processes": HeavyProcesses,
+  "commands_run": object,
+  "commands_that_could_not_run": [ "command executable name" ]
+}
+
+Shared status values
+--------------------
+
+status fields use one of:
+
+  Healthy
+  Warning
+  Critical
+  Unknown
+
+Summary
+-------
+
+{
+  "overall_status": "Healthy | Warning | Critical | Unknown",
+  "plain_english": "short user-facing sentence",
+  "needs_attention": [ "human-readable issue strings" ],
+  "red_list_count": 0,
+  "services_checked": [ "mysqld", "rundeckd" ]
+}
+
+CpuHealth
+---------
+
+{
+  "status": "Healthy | Warning | Critical | Unknown",
+  "message": "short user-facing sentence",
+  "current_usage_percent": 0.0,
+  "model": "CPU model string or null",
+  "cores": {
+    "logical": 0,
+    "physical": 0
+  },
+  "architecture": "x86_64",
+  "load_average": [1.0, 1.0, 1.0],
+  "command_used": "lscpu"
+}
+
+RamHealth
+---------
+
+{
+  "status": "Healthy | Warning | Critical | Unknown",
+  "message": "short user-facing sentence",
+  "current_usage_percent": 0.0,
+  "total": "human-readable size",
+  "used": "human-readable size",
+  "available": "human-readable size",
+  "swap_usage_percent": 0.0,
+  "command_used": "free -h",
+  "free_h_summary": [ "raw free -h output lines" ]
+}
+
+DiskHealth
+----------
+
+{
+  "status": "Healthy | Warning | Critical | Unknown",
+  "message": "short user-facing sentence",
+  "mount_points": [ MountPoint ],
+  "red_list_mount_points_over_60_percent": [ MountPoint ],
+  "command_used": "df -kh"
+}
+
+MountPoint
+----------
+
+{
+  "filesystem": "/dev/sda1",
+  "max_allocated_size": "100G",
+  "current_used": "70G",
+  "available": "30G",
+  "usage_percent": 70,
+  "mount_point": "/",
+  "mounted_on": "/"
+}
+
+Notes:
+- mount_point and mounted_on intentionally contain the same value. mounted_on is
+  included because it matches the df command wording and is easier for dashboards.
+- Any mount with usage_percent > 60 appears in red_list_mount_points_over_60_percent.
+
+NetworkHealth
+-------------
+
+{
+  "status": "Healthy | Warning | Critical | Unknown",
+  "message": "short user-facing sentence",
+  "dns_resolution": true,
+  "internet_ping": true,
+  "internet_latency_ms": 10.5,
+  "packet_loss_percent": 0.0,
+  "default_gateway": "192.168.1.1",
+  "interfaces": {
+    "eth0": {
+      "ipv4": ["192.168.1.10"],
+      "ipv6": ["fe80::..."],
+      "mac": "aa:bb:cc:dd:ee:ff"
+    }
+  },
+  "tcp_state_counts": {
+    "ESTABLISHED": 4,
+    "LISTEN": 8
+  },
+  "udp_state_counts": {
+    "UNCONN": 6
+  },
+  "active_connections_sample": [ NetworkConnection ],
+  "listening_ports": [ ListeningPort ],
+  "command_used": "netstat -tunap or ss -tunap"
+}
+
+NetworkConnection
+-----------------
+
+{
+  "protocol": "tcp | tcp6 | udp | udp6",
+  "local_address": "127.0.0.1:3306",
+  "local_port": 3306,
+  "remote_address": "0.0.0.0:*",
+  "state": "LISTEN | ESTABLISHED | TIME_WAIT | UNCONN | ...",
+  "pid": 1234,
+  "process": "mysqld"
+}
+
+ListeningPort
+-------------
+
+{
+  "protocol": "tcp | tcp6 | udp | udp6",
+  "local_address": "0.0.0.0:3306",
+  "port": 3306,
+  "state": "LISTEN | UNCONN",
+  "pid": 1234,
+  "process": "mysqld"
+}
+
+ServicesHealth
+--------------
+
+{
+  "mysqld": ServiceHealth,
+  "rundeckd": ServiceHealth
+}
+
+ServiceHealth
+-------------
+
+{
+  "status": "Healthy | Warning | Critical | Unknown",
+  "message": "short user-facing sentence",
+  "service_name": "mysqld",
+  "running": true,
+  "systemd_active_state": "active | inactive | failed | null",
+  "systemd_enabled_state": "enabled | disabled | null",
+  "processes": [ "pgrep -a matching process lines" ],
+  "commands_used": [
+    "systemctl is-active mysqld",
+    "systemctl is-enabled mysqld",
+    "pgrep -a mysqld"
+  ]
+}
+
+HeavyProcesses
+--------------
+
+{
+  "top_cpu_processes": [ Process ],
+  "top_ram_processes": [ Process ],
+  "note": "Only the heaviest processes are listed."
+}
+
+Process
+-------
+
+{
+  "pid": 1234,
+  "user": "root",
+  "cpu_percent": 10.5,
+  "memory_percent": 2.1,
+  "command": "process command, shortened when very long"
+}
+
+CommandsRun
+-----------
+
+Each command entry has:
+
+{
+  "command": "command string",
+  "available": true,
+  "exit_code": 0,
+  "note": "Full stdout/stderr is available in healthcheck.log."
+}
+
+Full command stdout, stderr, duration, timestamp, and exit code are written to:
+
+  output/healthcheck.log

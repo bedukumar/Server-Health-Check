@@ -1,0 +1,1131 @@
+=================================================
+Timestamp : 2026-06-30 00:24:23
+
+Module : CPU
+
+Command :
+lscpu
+
+Exit Code : 0
+
+Duration : 0.00 sec
+
+STDOUT
+----------------------------------------
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Vendor ID:                               GenuineIntel
+Model name:                              11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz
+CPU family:                              6
+Model:                                   140
+Thread(s) per core:                      2
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                1
+CPU(s) scaling MHz:                      80%
+CPU max MHz:                             4400.0000
+CPU min MHz:                             400.0000
+BogoMIPS:                                6220.80
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l2 cdp_l2 ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear ibt flush_l1d arch_capabilities
+Virtualization:                          VT-x
+L1d cache:                               192 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                5 MiB (4 instances)
+L3 cache:                                8 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-7
+Vulnerability Gather data sampling:      Vulnerable
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:23
+
+Module : RAM
+
+Command :
+free -h
+
+Exit Code : 0
+
+Duration : 0.00 sec
+
+STDOUT
+----------------------------------------
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       5.0Gi       5.6Gi       1.9Gi       6.5Gi       9.9Gi
+Swap:          4.0Gi          0B       4.0Gi
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:23
+
+Module : DISK
+
+Command :
+df -kh
+
+Exit Code : 0
+
+Duration : 0.01 sec
+
+STDOUT
+----------------------------------------
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           3.0G  4.1M  3.0G   1% /run
+/dev/nvme0n1p2  468G   31G  414G   7% /
+tmpfs           7.5G  115M  7.4G   2% /dev/shm
+efivarfs        184K  162K   18K  91% /sys/firmware/efi/efivars
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+/dev/nvme0n1p1  1.1G  6.4M  1.1G   1% /boot/efi
+tmpfs           7.5G  3.2M  7.5G   1% /tmp
+tmpfs           1.5G  112K  1.5G   1% /run/user/1000
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:23
+
+Module : PROCESSES
+
+Command :
+ps -eo pid,user,pcpu,pmem,args --sort=-pcpu
+
+Exit Code : 0
+
+Duration : 0.01 sec
+
+STDOUT
+----------------------------------------
+    PID USER     %CPU %MEM COMMAND
+  21097 ved      66.6  0.1 python3 main.py
+   9710 ved      13.3  2.9 /snap/code/247/usr/share/code/code --type=renderer --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --app-path=/snap/code/247/usr/share/code/resources/app --enable-sandbox --enable-blink-features=HighlightAPI --no-sandbox --max-active-webgl-contexts=32 --ozone-platform=x11 --disable-gpu-compositing --disable-blink-features=FontMatchingCTMigration,StandardizedBrowserZoom, --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=11 --time-ticks-at-unix-epoch=-1782752286953680 --launch-time-ticks=2366043757 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708996619331833 --vscode-window-config=vscode:b521bd69-574c-4031-826d-8551bb70fa90
+   9111 ved      11.6  1.2 /snap/code/247/usr/share/code/code --type=gpu-process --disable-gpu-sandbox --no-sandbox --ozone-platform=x11 --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --gpu-preferences=UAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAYAAAAAAAAABgAAAAAAAAAAQAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --use-gl=disabled --shared-files --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708991934122588
+  19024 ved       8.4  2.4 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=renderer --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=43 --time-ticks-at-unix-epoch=-1782752286953679 --launch-time-ticks=5806240961 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,6305327737315776665,5730314728857910286,2097152 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190709026604671001
+   4188 ved       6.6  1.8 /usr/bin/gnome-shell --mode=ubuntu
+   9095 ved       5.6  2.8 /snap/code/247/usr/share/code/code --type=renderer --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --app-path=/snap/code/247/usr/share/code/resources/app --enable-sandbox --enable-blink-features=HighlightAPI --no-sandbox --max-active-webgl-contexts=32 --ozone-platform=x11 --disable-blink-features=FontMatchingCTMigration,StandardizedBrowserZoom, --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1782752286953680 --launch-time-ticks=1669971211 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708990060038890 --vscode-window-config=vscode:b521bd69-574c-4031-826d-8551bb70fa90
+   7204 ved       3.3  1.8 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=gpu-process --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --gpu-preferences=UAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAQAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAYAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --shared-files --metrics-shmem-handle=4,i,7422345010685359540,17083400385290101730,262144 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190708988185955192
+   9585 ved       2.4  0.9 /home/ved/.vscode/extensions/openai.chatgpt-26.623.70822-linux-x64/bin/linux-x86_64/codex app-server --analytics-default-enabled
+   7209 ved       1.8  0.9 /usr/bin/Xwayland :0 -rootless -noreset -accessx -core -auth /run/user/1000/.mutter-Xwaylandauth.I7F6R3 -listenfd 4 -listenfd 5 -displayfd 6 -initfd 7 -byteswappedclients -enable-ei-portal
+   7023 ved       1.2  2.2 /snap/chromium/3477/usr/lib/chromium-browser/chrome --password-store=basic --gtk-version=3 --disable-features=TFLiteLanguageDetectionEnabled
+   8965 ved       0.8  1.5 /snap/code/247/usr/share/code/code --no-sandbox --ozone-platform=x11 .
+   9157 ved       0.5  1.1 /snap/code/247/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --dns-result-order=ipv4first --experimental-network-inspection --inspect-port=0 --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708994745248135
+  20836 ved       0.4  0.5 gjs /usr/share/gnome-shell/extensions/ding@rastersoft.com/app/ding.js -E -P /usr/share/gnome-shell/extensions/ding@rastersoft.com/app
+  13062 ved       0.4  1.7 /snap/snap-store/1367/bin/snap-store
+    397 root      0.3  0.0 [irq/118-GXT7863:00]
+   7698 ved       0.3  0.9 /usr/bin/ptyxis --gapplication-service
+   7208 ved       0.3  0.8 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,1933849453739504708,15765104700712471952,524288 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190708989122997041
+  20035 root      0.3  0.0 [kworker/3:2-i915-unordered]
+   1892 root      0.2  0.3 /snap/snapd/current/usr/lib/snapd/snapd
+  16599 ved       0.2  0.7 /snap/code/247/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708997556373682
+  13595 root      0.2  0.0 [kworker/3:1-i915-unordered]
+   4540 ved       0.2  0.1 /usr/libexec/localsearch-3
+   9127 ved       0.2  0.8 /snap/code/247/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708992871164437
+   3815 ved       0.1  0.1 /usr/bin/wireplumber
+  16190 root      0.1  0.0 [kworker/u33:3-rb_allocator]
+   4353 ved       0.1  0.0 /usr/bin/ibus-daemon --panel disable
+  18170 root      0.1  0.0 [kworker/u33:0-i915_flip]
+  15806 ved       0.0  0.5 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,5855343885212956117,13683807965049807503,524288 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190709015360168813
+      1 root      0.0  0.1 /usr/lib/systemd/systemd --switched-root --system --deserialize=52 splash
+   7433 ved       0.0  0.9 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=renderer --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --time-ticks-at-unix-epoch=-1782752286953679 --launch-time-ticks=719450879 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,3295508385921896999,9108655861832547877,2097152 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190708992871164437
+   9128 ved       0.0  0.7 /snap/code/247/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708993808206286
+   4520 ved       0.0  0.2 /usr/libexec/ibus-extension-gtk3
+     15 root      0.0  0.0 [rcu_preempt]
+    792 root      0.0  0.0 [irq/167-iwlwifi:default_queue]
+   9002 ved       0.0  0.5 /snap/code/247/usr/share/code/code --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708989122997041
+   1860 message+  0.0  0.0 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   7588 ved       0.0  1.0 /usr/bin/nautilus --gapplication-service
+  20862 root      0.0  0.0 [kworker/u32:3-efi_rts_wq]
+   4703 ved       0.0  0.0 /usr/libexec/ibus-engine-simple
+   3824 ved       0.0  0.1 /usr/bin/pipewire-pulse
+   1020 root      0.0  0.0 [kworker/u32:8-events_unbound]
+   3772 ved       0.0  0.0 /usr/lib/systemd/systemd --user
+    795 root      0.0  0.0 [irq/170-iwlwifi:queue_3]
+   9584 root      0.0  0.0 [kworker/u32:0-events_unbound]
+   7242 ved       0.0  0.6 /usr/libexec/mutter-x11-frames
+    696 systemd+  0.0  0.0 /usr/lib/systemd/systemd-oomd
+   6974 root      0.0  0.3 /usr/libexec/fwupd/fwupd
+    796 root      0.0  0.0 [irq/171-iwlwifi:queue_4]
+   3808 ved       0.0  0.0 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   1858 root      0.0  0.0 /usr/libexec/bluetooth/bluetoothd
+  19173 root      0.0  0.0 [kworker/6:2-events]
+   2073 root      0.0  0.0 /usr/libexec/upowerd
+  16812 ved       0.0  0.6 /snap/code/247/usr/share/code/code /snap/code/247/usr/share/code/resources/app/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=9157
+     37 root      0.0  0.0 [ksoftirqd/3]
+  19402 root      0.0  0.0 [kworker/u32:2-events_unbound]
+  14374 root      0.0  0.0 [kworker/4:2-mm_percpu_wq]
+    701 root      0.0  0.0 /usr/lib/systemd/systemd-udevd
+    423 root      0.0  0.0 [kworker/3:1H-i915_cleanup]
+  16876 root      0.0  0.0 [kworker/1:2-mm_percpu_wq]
+   1062 root      0.0  0.0 [kworker/5:3-i915-unordered]
+   2054 root      0.0  0.1 /usr/sbin/NetworkManager --no-daemon
+  16493 root      0.0  0.0 [kworker/2:0-mm_percpu_wq]
+   1899 root      0.0  0.0 /usr/sbin/thermald --systemd --dbus-enable --adaptive
+    700 systemd+  0.0  0.0 /usr/lib/systemd/systemd-resolved
+    432 root      0.0  0.0 [jbd2/nvme0n1p2-8]
+  20579 root      0.0  0.0 [kworker/u32:1-ipv6_addrconf]
+  18894 root      0.0  0.0 [kworker/0:3-events]
+   1881 polkitd   0.0  0.0 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+  20782 root      0.0  0.0 [kworker/0:0-events_freezable]
+   7705 ved       0.0  0.0 /usr/libexec/ptyxis-agent --socket-fd=3 --rlimit-nofile=1024
+   7228 ved       0.0  0.3 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,6732711530184988910,16068539277457354794,524288 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190708990060038890
+    425 root      0.0  0.0 [kworker/4:1H-i915_cleanup]
+    650 root      0.0  0.1 /usr/lib/systemd/systemd-journald
+    797 root      0.0  0.0 [irq/172-iwlwifi:queue_5]
+    794 root      0.0  0.0 [irq/169-iwlwifi:queue_2]
+    473 root      0.0  0.0 [kworker/5:1H-kblockd]
+   2168 root      0.0  0.0 /bin/sh /snap/cups/1206/scripts/run-cups-browsed
+   2169 root      0.0  0.0 /bin/sh /snap/cups/1206/scripts/run-cupsd
+   4548 ved       0.0  0.1 /usr/libexec/xdg-desktop-portal
+     14 root      0.0  0.0 [ksoftirqd/0]
+   3809 ved       0.0  0.1 /usr/bin/pipewire
+  17383 root      0.0  0.0 [kworker/7:3-i915-unordered]
+  19827 root      0.0  0.0 [kworker/0:2-events]
+   1898 root      0.0  0.0 /usr/lib/systemd/systemd-logind
+   4599 ved       0.0  0.2 /usr/libexec/xdg-desktop-portal-gnome
+   3812 ved       0.0  0.0 /snap/snapd-desktop-integration/387/usr/bin/user-session-helper /snap/snapd-desktop-integration/387/usr/bin/snapd-desktop-integration
+    611 root      0.0  0.0 [kworker/6:1H-i915_cleanup]
+   4360 ved       0.0  0.0 /usr/libexec/gsd-housekeeping
+    798 root      0.0  0.0 [irq/173-iwlwifi:queue_6]
+   7324 ved       0.0  0.1 /snap/snapd/current/usr/bin/snap userd
+   5006 ved       0.0  0.2 /snap/snapd-desktop-integration/387/usr/bin/snapd-desktop-integration
+   2753 root      0.0  0.0 cups-proxyd /var/snap/cups/common/run/cups.sock /run/cups/cups.sock -l --logdir /var/snap/cups/1206/var/log
+  19035 ved       0.0  0.4 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=renderer --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=44 --time-ticks-at-unix-epoch=-1782752286953679 --launch-time-ticks=5807713786 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,14521077297334417583,18318370712237956203,2097152 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190709027541712850
+   4363 ved       0.0  0.0 /usr/libexec/gsd-media-keys
+   1900 root      0.0  0.1 /usr/libexec/udisks2/udisksd
+   4438 ved       0.0  0.2 /usr/bin/update-notifier
+   4385 ved       0.0  0.0 /usr/libexec/gsd-sharing
+   2752 root      0.0  0.0 cupsd -f -s /var/snap/cups/common/etc/cups/cups-files.conf -c /var/snap/cups/common/etc/cups/cupsd.conf
+   1007 root      0.0  0.0 [kworker/1:1H-i915_cleanup]
+   1008 root      0.0  0.0 [kworker/0:1H-i915_cleanup]
+     74 root      0.0  0.0 [kcompactd0]
+    691 root      0.0  0.0 [kworker/7:1H-kblockd]
+   7643 ved       0.0  0.2 python3 /usr/bin/wsdd --no-host --discovery --listen /run/user/1000/gvfsd/wsdd
+   4667 ved       0.0  0.0 /usr/libexec/gvfs-afc-volume-monitor
+    695 root      0.0  0.0 [kworker/2:1H-i915_cleanup]
+     25 root      0.0  0.0 [ksoftirqd/1]
+   4366 ved       0.0  0.0 /usr/libexec/gsd-power
+    103 root      0.0  0.0 [hwrng]
+   1893 root      0.0  0.0 /usr/libexec/accounts-daemon
+   2101 root      0.0  0.0 /usr/libexec/boltd
+   4417 ved       0.0  0.4 /usr/libexec/evolution-data-server/evolution-alarm-notify
+     31 root      0.0  0.0 [ksoftirqd/2]
+     43 root      0.0  0.0 [ksoftirqd/4]
+   4994 ved       0.0  0.1 /usr/libexec/xdg-desktop-portal-gtk
+   4168 ved       0.0  0.0 /usr/libexec/gnome-session-service --session=ubuntu
+   1964 syslog    0.0  0.0 /usr/sbin/rsyslogd -n -iNONE
+    793 root      0.0  0.0 [irq/168-iwlwifi:queue_1]
+     49 root      0.0  0.0 [ksoftirqd/5]
+     55 root      0.0  0.0 [ksoftirqd/6]
+    800 root      0.0  0.0 [irq/175-iwlwifi:queue_8]
+   4776 ved       0.0  0.0 /usr/libexec/gvfsd-metadata
+   7638 ved       0.0  0.0 /usr/libexec/gvfsd-wsdd --spawner :1.20 /org/gtk/gvfs/exec_spaw/4
+   3552 root      0.0  0.0 /usr/libexec/power-profiles-daemon
+   2646 colord    0.0  0.1 /usr/libexec/colord
+     61 root      0.0  0.0 [ksoftirqd/7]
+   7730 ved       0.0  0.0 /usr/bin/bash
+   4512 ved       0.0  0.2 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+   3813 ved       0.0  0.0 /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+    799 root      0.0  0.0 [irq/174-iwlwifi:queue_7]
+  16619 ved       0.0  0.0 /usr/bin/bash --init-file /snap/code/247/usr/share/code/resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
+   4333 ved       0.0  0.2 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+   4324 ved       0.0  0.2 /usr/libexec/evolution-source-registry
+   1961 _chrony   0.0  0.0 /usr/sbin/chronyd -n -F 1
+   4648 ved       0.0  0.1 /usr/libexec/evolution-calendar-factory
+   2074 root      0.0  0.0 /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev
+   1877 root      0.0  0.1 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+   3814 ved       0.0  0.0 /usr/bin/mpris-proxy
+   2381 rtkit     0.0  0.0 /usr/libexec/rtkit-daemon
+   2219 root      0.0  0.0 /usr/sbin/gdm3
+   1857 avahi     0.0  0.0 avahi-daemon: running [ved-Mi-NoteBook-Pro.local]
+   7227 ved       0.0  0.0 /usr/libexec/gsd-xsettings
+   4649 ved       0.0  0.0 /usr/libexec/gvfs-udisks2-volume-monitor
+   3911 ved       0.0  0.0 /usr/libexec/xdg-document-portal
+   2100 root      0.0  0.0 /usr/sbin/ModemManager
+   1896 root      0.0  0.0 /usr/libexec/switcheroo-control
+   1602 root      0.0  0.0 [irq/178-AudioDSP]
+     81 root      0.0  0.0 [irq/9-acpi]
+   7645 uuidd     0.0  0.0 /usr/sbin/uuidd --socket-activation --cont-clock
+   7262 ved       0.0  0.4 /usr/libexec/ibus-x11
+   7138 ved       0.0  0.1 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=zygote --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable
+   4933 ved       0.0  0.0 /usr/libexec/gvfsd-trash --spawner :1.20 /org/gtk/gvfs/exec_spaw/0
+   4357 ved       0.0  0.0 /usr/libexec/gsd-color
+   2179 root      0.0  0.2 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+     17 root      0.0  0.0 [rcu_exp_gp_kthread_worker]
+   8971 ved       0.0  0.3 /snap/code/247/usr/share/code/code --type=zygote --no-sandbox
+  19115 root      0.0  0.0 [kworker/2:2-events]
+   4381 ved       0.0  0.0 /usr/libexec/gsd-screensaver-proxy
+   4315 ved       0.0  0.1 /usr/libexec/gnome-shell-calendar-server
+   7134 ved       0.0  0.4 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=zygote --no-zygote-sandbox --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable
+   7135 ved       0.0  0.4 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=zygote --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable
+   8970 ved       0.0  0.3 /snap/code/247/usr/share/code/code --type=zygote --no-zygote-sandbox --no-sandbox
+   4674 ved       0.0  0.1 /usr/libexec/evolution-addressbook-factory
+   4612 ved       0.0  0.2 /usr/libexec/goa-daemon
+   4537 ved       0.0  0.0 /usr/libexec/ibus-portal
+   4410 ved       0.0  0.0 /usr/libexec/gsd-usb-protection
+   4413 ved       0.0  0.0 /usr/libexec/gsd-wwan
+   4375 ved       0.0  0.0 /usr/libexec/gsd-rfkill
+   4389 ved       0.0  0.0 /usr/libexec/gsd-smartcard
+   4370 ved       0.0  0.0 /usr/libexec/gsd-print-notifications
+   4261 ved       0.0  0.0 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/run/user/1000/at-spi/bus
+   4159 ved       0.0  0.0 /usr/libexec/gvfsd
+   3551 cups-br+  0.0  0.1 /usr/sbin/cups-browsed
+   4878 ved       0.0  0.0 /usr/libexec/dconf-service
+   4630 ved       0.0  0.0 /usr/libexec/goa-identity-service
+   4392 ved       0.0  0.0 /usr/libexec/gsd-sound
+   4362 ved       0.0  0.0 /usr/libexec/gsd-keyboard
+   4355 ved       0.0  0.0 /usr/libexec/gsd-a11y-settings
+   4359 ved       0.0  0.0 /usr/libexec/gsd-datetime
+   4268 ved       0.0  0.0 /usr/libexec/at-spi2-registryd --use-gnome-session
+   3605 root      0.0  0.0 gdm-session-worker [pam/gdm-password]
+     30 root      0.0  0.0 [migration/2]
+     36 root      0.0  0.0 [migration/3]
+   7632 ved       0.0  0.0 /usr/libexec/gvfsd-dnssd --spawner :1.20 /org/gtk/gvfs/exec_spaw/3
+   3924 ved       0.0  0.0 /usr/libexec/xdg-permission-store
+   1859 root      0.0  0.0 /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n -F 1
+     18 root      0.0  0.0 [migration/0]
+     24 root      0.0  0.0 [migration/1]
+     42 root      0.0  0.0 [migration/4]
+     48 root      0.0  0.0 [migration/5]
+     54 root      0.0  0.0 [migration/6]
+     60 root      0.0  0.0 [migration/7]
+   4689 ved       0.0  0.0 /usr/libexec/gvfs-mtp-volume-monitor
+   4412 ved       0.0  0.0 /usr/libexec/gsd-disk-utility-notify
+   3959 ved       0.0  0.0 /usr/libexec/gnome-session-init-worker ubuntu
+   3816 ved       0.0  0.0 /usr/bin/pipewire -c filter-chain.conf
+   2161 root      0.0  0.0 /usr/sbin/cupsd -l
+   9971 ved       0.0  0.0 /usr/libexec/gvfsd-http --spawner :1.20 /org/gtk/gvfs/exec_spaw/5
+   7618 ved       0.0  0.0 /usr/libexec/gvfsd-recent --spawner :1.20 /org/gtk/gvfs/exec_spaw/1
+   7620 ved       0.0  0.0 /usr/libexec/gvfsd-network --spawner :1.20 /org/gtk/gvfs/exec_spaw/2
+   7125 ved       0.0  0.0 /snap/chromium/3477/usr/lib/chromium-browser/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --database=/home/ved/snap/chromium/common/chromium/Crash Reports --annotation=channel=snap --annotation=lsb-release=Ubuntu Core 24 --annotation=plat=Linux --annotation=prod=Chrome_Linux --annotation=ver=149.0.7827.196 --initial-client-fd=5 --shared-client-connection
+   4680 ved       0.0  0.0 /usr/libexec/gvfs-gphoto2-volume-monitor
+   4658 ved       0.0  0.0 /usr/libexec/gvfs-goa-volume-monitor
+   4568 ved       0.0  0.0 /usr/libexec/gsd-printer
+   4254 ved       0.0  0.0 /usr/libexec/at-spi-bus-launcher
+     69 root      0.0  0.0 [khungtaskd]
+      2 root      0.0  0.0 [kthreadd]
+      3 root      0.0  0.0 [pool_workqueue_release]
+      4 root      0.0  0.0 [kworker/R-rcu_gp]
+      5 root      0.0  0.0 [kworker/R-sync_wq]
+      6 root      0.0  0.0 [kworker/R-kvfree_rcu_reclaim]
+      7 root      0.0  0.0 [kworker/R-slub_flushwq]
+      8 root      0.0  0.0 [kworker/R-netns]
+     10 root      0.0  0.0 [kworker/0:0H-kblockd]
+     13 root      0.0  0.0 [kworker/R-mm_percpu_wq]
+     16 root      0.0  0.0 [rcu_exp_par_gp_kthread_worker/0]
+     19 root      0.0  0.0 [kprobe-optimizer]
+     20 root      0.0  0.0 [idle_inject/0]
+     21 root      0.0  0.0 [cpuhp/0]
+     22 root      0.0  0.0 [cpuhp/1]
+     23 root      0.0  0.0 [idle_inject/1]
+     27 root      0.0  0.0 [kworker/1:0H-kblockd]
+     28 root      0.0  0.0 [cpuhp/2]
+     29 root      0.0  0.0 [idle_inject/2]
+     33 root      0.0  0.0 [kworker/2:0H-kblockd]
+     34 root      0.0  0.0 [cpuhp/3]
+     35 root      0.0  0.0 [idle_inject/3]
+     39 root      0.0  0.0 [kworker/3:0H-kblockd]
+     40 root      0.0  0.0 [cpuhp/4]
+     41 root      0.0  0.0 [idle_inject/4]
+     45 root      0.0  0.0 [kworker/4:0H-kblockd]
+     46 root      0.0  0.0 [cpuhp/5]
+     47 root      0.0  0.0 [idle_inject/5]
+     51 root      0.0  0.0 [kworker/5:0H-kblockd]
+     52 root      0.0  0.0 [cpuhp/6]
+     53 root      0.0  0.0 [idle_inject/6]
+     57 root      0.0  0.0 [kworker/6:0H-kblockd]
+     58 root      0.0  0.0 [cpuhp/7]
+     59 root      0.0  0.0 [idle_inject/7]
+     63 root      0.0  0.0 [kworker/7:0H-kblockd]
+     64 root      0.0  0.0 [kdevtmpfs]
+     65 root      0.0  0.0 [kworker/R-inet_frag_wq]
+     66 root      0.0  0.0 [rcu_tasks_kthread]
+     67 root      0.0  0.0 [rcu_tasks_rude_kthread]
+     68 root      0.0  0.0 [kauditd]
+     70 root      0.0  0.0 [oom_reaper]
+     73 root      0.0  0.0 [kworker/R-writeback]
+     75 root      0.0  0.0 [ksmd]
+     76 root      0.0  0.0 [khugepaged]
+     77 root      0.0  0.0 [kworker/R-kblockd]
+     78 root      0.0  0.0 [kworker/R-blkcg_punt_bio]
+     79 root      0.0  0.0 [kworker/R-kintegrityd]
+     84 root      0.0  0.0 [kworker/R-tpm_dev_wq]
+     85 root      0.0  0.0 [kworker/R-ata_sff]
+     86 root      0.0  0.0 [kworker/R-md_bitmap]
+     87 root      0.0  0.0 [kworker/R-md_llbitmap_io]
+     88 root      0.0  0.0 [kworker/R-md_llbitmap_unplug]
+     89 root      0.0  0.0 [kworker/R-md]
+     90 root      0.0  0.0 [kworker/R-edac-poller]
+     91 root      0.0  0.0 [kworker/R-devfreq_wq]
+     94 root      0.0  0.0 [watchdogd]
+     96 root      0.0  0.0 [kworker/R-quota_events_unbound]
+     97 root      0.0  0.0 [kswapd0]
+     98 root      0.0  0.0 [ecryptfs-kthread]
+     99 root      0.0  0.0 [kworker/R-kthrotld]
+    100 root      0.0  0.0 [irq/123-pciehp]
+    101 root      0.0  0.0 [kworker/R-acpi_thermal_pm]
+    104 root      0.0  0.0 [kworker/R-mld]
+    105 root      0.0  0.0 [kworker/R-ipv6_addrconf]
+    106 root      0.0  0.0 [kworker/R-kstrp]
+    122 root      0.0  0.0 [kworker/R-charger_manager]
+    392 root      0.0  0.0 [kworker/R-nvme-wq]
+    393 root      0.0  0.0 [kworker/R-nvme-reset-wq]
+    394 root      0.0  0.0 [kworker/R-nvme-delete-wq]
+    395 root      0.0  0.0 [kworker/R-nvme-auth-wq]
+    424 root      0.0  0.0 [kworker/R-USBC000:00-con1]
+    431 root      0.0  0.0 [kworker/R-USBC000:00-con2]
+    433 root      0.0  0.0 [kworker/R-ext4-rsv-conversion]
+    708 root      0.0  0.0 [psimon]
+    767 root      0.0  0.0 [kworker/R-cfg80211]
+    778 root      0.0  0.0 [irq/166-mei_me]
+    801 root      0.0  0.0 [irq/176-iwlwifi:exception]
+    977 root      0.0  0.0 [kworker/R-ttm]
+    988 root      0.0  0.0 [card1-crtc0]
+    989 root      0.0  0.0 [card1-crtc1]
+    990 root      0.0  0.0 [card1-crtc2]
+    991 root      0.0  0.0 [card1-crtc3]
+   1895 root      0.0  0.0 /usr/sbin/cron -f -P
+   1913 avahi     0.0  0.0 avahi-daemon: chroot helper
+   2019 _chrony   0.0  0.0 /usr/sbin/chronyd -n -F 1
+   2758 root      0.0  0.0 [krfcommd]
+   3460 root      0.0  0.0 /bin/sh /snap/cups/1206/scripts/run-cups-browsed
+   3786 ved       0.0  0.0 (sd-pam)
+   3932 root      0.0  0.0 fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+   3941 ved       0.0  0.0 /usr/libexec/gdm-wayland-session /usr/bin/gnome-session --session=ubuntu
+   4145 ved       0.0  0.0 /usr/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr
+   4146 ved       0.0  0.0 /usr/libexec/gnome-session-ctl --monitor
+   4147 ved       0.0  0.0 /usr/bin/ssh-agent -D
+   4165 ved       0.0  0.0 /usr/libexec/gvfsd-fuse /run/user/1000/gvfs -f
+   4503 ved       0.0  0.0 /usr/libexec/ibus-dconf
+   7127 ved       0.0  0.0 /snap/chromium/3477/usr/lib/chromium-browser/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/ved/snap/chromium/common/chromium/Crash Reports --annotation=channel=snap --annotation=lsb-release=Ubuntu Core 24 --annotation=plat=Linux --annotation=prod=Chrome_Linux --annotation=ver=149.0.7827.196 --initial-client-fd=4 --shared-client-connection
+   8985 ved       0.0  0.0 /snap/code/247/usr/share/code/chrome_crashpad_handler --monitor-self-annotation=ptype=crashpad-handler --no-rate-limit --database=/home/ved/.config/Code/Crashpad --url=appcenter://code?aid=fba07a4d-84bd-4fc8-a125-9640fc8ce171&uid=20f23331-3af1-4052-94c4-250dcba573d8&iid=20f23331-3af1-4052-94c4-250dcba573d8&sid=20f23331-3af1-4052-94c4-250dcba573d8 --annotation=_companyName=Microsoft --annotation=_productName=VSCode --annotation=_version=1.124.0 --annotation=lsb-release=Ubuntu 26.04 LTS --annotation=plat=Linux --annotation=prod=Electron --annotation=ver=42.2.0 --initial-client-fd=48 --shared-client-connection
+  13915 root      0.0  0.0 [psimon]
+  15329 root      0.0  0.0 sleep 3600
+  19866 root      0.0  0.0 [kworker/6:0-events]
+  19873 root      0.0  0.0 [kworker/4:1-events]
+  19902 ved       0.0  0.0 systemctl list-units --type=service --state=running
+  19904 ved       0.0  0.0 pager
+  19960 root      0.0  0.0 [kworker/5:0-cgroup_free]
+  20106 root      0.0  0.0 [kworker/7:0-i915-unordered]
+  20255 root      0.0  0.0 [kworker/1:0-i915-unordered]
+  20459 root      0.0  0.0 [kworker/3:0-cgroup_free]
+  20768 root      0.0  0.0 [kworker/5:1-events]
+  20910 root      0.0  0.0 [kworker/4:0-events]
+  20991 root      0.0  0.0 /usr/bin/whoopsie-preferences
+  21010 root      0.0  0.0 [kworker/2:1]
+  21015 root      0.0  0.0 [kworker/1:1-mm_percpu_wq]
+  21101 ved       0.0  0.0 ps -eo pid,user,pcpu,pmem,args --sort=-pcpu
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:23
+
+Module : PROCESSES
+
+Command :
+ps -eo pid,user,pcpu,pmem,args --sort=-pmem
+
+Exit Code : 0
+
+Duration : 0.01 sec
+
+STDOUT
+----------------------------------------
+    PID USER     %CPU %MEM COMMAND
+   9710 ved      13.3  2.9 /snap/code/247/usr/share/code/code --type=renderer --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --app-path=/snap/code/247/usr/share/code/resources/app --enable-sandbox --enable-blink-features=HighlightAPI --no-sandbox --max-active-webgl-contexts=32 --ozone-platform=x11 --disable-gpu-compositing --disable-blink-features=FontMatchingCTMigration,StandardizedBrowserZoom, --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=11 --time-ticks-at-unix-epoch=-1782752286953680 --launch-time-ticks=2366043757 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708996619331833 --vscode-window-config=vscode:b521bd69-574c-4031-826d-8551bb70fa90
+   9095 ved       5.6  2.8 /snap/code/247/usr/share/code/code --type=renderer --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --app-path=/snap/code/247/usr/share/code/resources/app --enable-sandbox --enable-blink-features=HighlightAPI --no-sandbox --max-active-webgl-contexts=32 --ozone-platform=x11 --disable-blink-features=FontMatchingCTMigration,StandardizedBrowserZoom, --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1782752286953680 --launch-time-ticks=1669971211 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708990060038890 --vscode-window-config=vscode:b521bd69-574c-4031-826d-8551bb70fa90
+  19024 ved       8.4  2.4 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=renderer --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=43 --time-ticks-at-unix-epoch=-1782752286953679 --launch-time-ticks=5806240961 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,6305327737315776665,5730314728857910286,2097152 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190709026604671001
+   7023 ved       1.2  2.2 /snap/chromium/3477/usr/lib/chromium-browser/chrome --password-store=basic --gtk-version=3 --disable-features=TFLiteLanguageDetectionEnabled
+   7204 ved       3.3  1.8 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=gpu-process --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --gpu-preferences=UAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAQAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAYAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --shared-files --metrics-shmem-handle=4,i,7422345010685359540,17083400385290101730,262144 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190708988185955192
+   4188 ved       6.6  1.8 /usr/bin/gnome-shell --mode=ubuntu
+  13062 ved       0.4  1.7 /snap/snap-store/1367/bin/snap-store
+   8965 ved       0.8  1.5 /snap/code/247/usr/share/code/code --no-sandbox --ozone-platform=x11 .
+   9111 ved      11.6  1.2 /snap/code/247/usr/share/code/code --type=gpu-process --disable-gpu-sandbox --no-sandbox --ozone-platform=x11 --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --gpu-preferences=UAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAYAAAAAAAAABgAAAAAAAAAAQAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --use-gl=disabled --shared-files --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708991934122588
+   9157 ved       0.5  1.1 /snap/code/247/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --dns-result-order=ipv4first --experimental-network-inspection --inspect-port=0 --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708994745248135
+   7588 ved       0.0  1.0 /usr/bin/nautilus --gapplication-service
+   9585 ved       2.4  0.9 /home/ved/.vscode/extensions/openai.chatgpt-26.623.70822-linux-x64/bin/linux-x86_64/codex app-server --analytics-default-enabled
+   7433 ved       0.0  0.9 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=renderer --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --time-ticks-at-unix-epoch=-1782752286953679 --launch-time-ticks=719450879 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,3295508385921896999,9108655861832547877,2097152 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190708992871164437
+   7698 ved       0.3  0.9 /usr/bin/ptyxis --gapplication-service
+   7209 ved       1.8  0.9 /usr/bin/Xwayland :0 -rootless -noreset -accessx -core -auth /run/user/1000/.mutter-Xwaylandauth.I7F6R3 -listenfd 4 -listenfd 5 -displayfd 6 -initfd 7 -byteswappedclients -enable-ei-portal
+   9127 ved       0.2  0.8 /snap/code/247/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708992871164437
+   7208 ved       0.3  0.8 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,1933849453739504708,15765104700712471952,524288 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190708989122997041
+   9128 ved       0.0  0.7 /snap/code/247/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708993808206286
+  16599 ved       0.2  0.7 /snap/code/247/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708997556373682
+  16812 ved       0.0  0.6 /snap/code/247/usr/share/code/code /snap/code/247/usr/share/code/resources/app/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=9157
+   7242 ved       0.0  0.6 /usr/libexec/mutter-x11-frames
+  20836 ved       0.4  0.5 gjs /usr/share/gnome-shell/extensions/ding@rastersoft.com/app/ding.js -E -P /usr/share/gnome-shell/extensions/ding@rastersoft.com/app
+  15806 ved       0.0  0.5 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,5855343885212956117,13683807965049807503,524288 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190709015360168813
+   9002 ved       0.0  0.5 /snap/code/247/usr/share/code/code --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user-data-dir=/home/ved/.config/Code --standard-schemes=vscode-webview,vscode-file --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,3265968861740406513,5096013450245727919,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2380054639265110774,9143404263091807616,4 --trace-process-track-uuid=3190708989122997041
+  19035 ved       0.0  0.4 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=renderer --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=44 --time-ticks-at-unix-epoch=-1782752286953679 --launch-time-ticks=5807713786 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,14521077297334417583,18318370712237956203,2097152 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190709027541712850
+   7262 ved       0.0  0.4 /usr/libexec/ibus-x11
+   7135 ved       0.0  0.4 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=zygote --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable
+   7134 ved       0.0  0.4 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=zygote --no-zygote-sandbox --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable
+   4417 ved       0.0  0.4 /usr/libexec/evolution-data-server/evolution-alarm-notify
+   7228 ved       0.0  0.3 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,6732711530184988910,16068539277457354794,524288 --field-trial-handle=3,i,11089293192180948940,5653168745803895349,262144 --disable-features=EyeDropper,TFLiteLanguageDetectionEnabled --variations-seed-version --pseudonymization-salt-handle=7,i,9952859537076552260,609576782212475922,4 --trace-process-track-uuid=3190708990060038890
+   8971 ved       0.0  0.3 /snap/code/247/usr/share/code/code --type=zygote --no-sandbox
+   8970 ved       0.0  0.3 /snap/code/247/usr/share/code/code --type=zygote --no-zygote-sandbox --no-sandbox
+   6974 root      0.0  0.3 /usr/libexec/fwupd/fwupd
+   1892 root      0.2  0.3 /snap/snapd/current/usr/lib/snapd/snapd
+   4324 ved       0.0  0.2 /usr/libexec/evolution-source-registry
+   4599 ved       0.0  0.2 /usr/libexec/xdg-desktop-portal-gnome
+   5006 ved       0.0  0.2 /snap/snapd-desktop-integration/387/usr/bin/snapd-desktop-integration
+   4520 ved       0.0  0.2 /usr/libexec/ibus-extension-gtk3
+   4438 ved       0.0  0.2 /usr/bin/update-notifier
+   7643 ved       0.0  0.2 python3 /usr/bin/wsdd --no-host --discovery --listen /run/user/1000/gvfsd/wsdd
+   2179 root      0.0  0.2 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+   4512 ved       0.0  0.2 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+   4612 ved       0.0  0.2 /usr/libexec/goa-daemon
+   4333 ved       0.0  0.2 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+   4674 ved       0.0  0.1 /usr/libexec/evolution-addressbook-factory
+   1877 root      0.0  0.1 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+    650 root      0.0  0.1 /usr/lib/systemd/systemd-journald
+   3815 ved       0.1  0.1 /usr/bin/wireplumber
+   4994 ved       0.0  0.1 /usr/libexec/xdg-desktop-portal-gtk
+   4540 ved       0.2  0.1 /usr/libexec/localsearch-3
+   4648 ved       0.0  0.1 /usr/libexec/evolution-calendar-factory
+   7324 ved       0.0  0.1 /snap/snapd/current/usr/bin/snap userd
+   2054 root      0.0  0.1 /usr/sbin/NetworkManager --no-daemon
+   3551 cups-br+  0.0  0.1 /usr/sbin/cups-browsed
+   4548 ved       0.0  0.1 /usr/libexec/xdg-desktop-portal
+   4315 ved       0.0  0.1 /usr/libexec/gnome-shell-calendar-server
+   3809 ved       0.0  0.1 /usr/bin/pipewire
+  21097 ved      60.0  0.1 python3 main.py
+   7138 ved       0.0  0.1 /snap/chromium/3477/usr/lib/chromium-browser/chrome --type=zygote --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=enable
+      1 root      0.0  0.1 /usr/lib/systemd/systemd --switched-root --system --deserialize=52 splash
+   3824 ved       0.0  0.1 /usr/bin/pipewire-pulse
+   2646 colord    0.0  0.1 /usr/libexec/colord
+   1900 root      0.0  0.1 /usr/libexec/udisks2/udisksd
+   4363 ved       0.0  0.0 /usr/libexec/gsd-media-keys
+   3772 ved       0.0  0.0 /usr/lib/systemd/systemd --user
+    701 root      0.0  0.0 /usr/lib/systemd/systemd-udevd
+   4366 ved       0.0  0.0 /usr/libexec/gsd-power
+    700 systemd+  0.0  0.0 /usr/lib/systemd/systemd-resolved
+   4370 ved       0.0  0.0 /usr/libexec/gsd-print-notifications
+   2100 root      0.0  0.0 /usr/sbin/ModemManager
+   2161 root      0.0  0.0 /usr/sbin/cupsd -l
+   7227 ved       0.0  0.0 /usr/libexec/gsd-xsettings
+   4385 ved       0.0  0.0 /usr/libexec/gsd-sharing
+   2752 root      0.0  0.0 cupsd -f -s /var/snap/cups/common/etc/cups/cups-files.conf -c /var/snap/cups/common/etc/cups/cupsd.conf
+   4359 ved       0.0  0.0 /usr/libexec/gsd-datetime
+   4568 ved       0.0  0.0 /usr/libexec/gsd-printer
+   1881 polkitd   0.0  0.0 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+   2074 root      0.0  0.0 /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev
+   4353 ved       0.1  0.0 /usr/bin/ibus-daemon --panel disable
+   2073 root      0.0  0.0 /usr/libexec/upowerd
+   4168 ved       0.0  0.0 /usr/libexec/gnome-session-service --session=ubuntu
+   1961 _chrony   0.0  0.0 /usr/sbin/chronyd -n -F 1
+   4649 ved       0.0  0.0 /usr/libexec/gvfs-udisks2-volume-monitor
+   3605 root      0.0  0.0 gdm-session-worker [pam/gdm-password]
+   9971 ved       0.0  0.0 /usr/libexec/gvfsd-http --spawner :1.20 /org/gtk/gvfs/exec_spaw/5
+   4360 ved       0.0  0.0 /usr/libexec/gsd-housekeeping
+   3813 ved       0.0  0.0 /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+   4392 ved       0.0  0.0 /usr/libexec/gsd-sound
+   4355 ved       0.0  0.0 /usr/libexec/gsd-a11y-settings
+   4413 ved       0.0  0.0 /usr/libexec/gsd-wwan
+   4357 ved       0.0  0.0 /usr/libexec/gsd-color
+   4630 ved       0.0  0.0 /usr/libexec/goa-identity-service
+   2219 root      0.0  0.0 /usr/sbin/gdm3
+   2753 root      0.0  0.0 cups-proxyd /var/snap/cups/common/run/cups.sock /run/cups/cups.sock -l --logdir /var/snap/cups/1206/var/log
+   4933 ved       0.0  0.0 /usr/libexec/gvfsd-trash --spawner :1.20 /org/gtk/gvfs/exec_spaw/0
+   4410 ved       0.0  0.0 /usr/libexec/gsd-usb-protection
+   1898 root      0.0  0.0 /usr/lib/systemd/systemd-logind
+   7620 ved       0.0  0.0 /usr/libexec/gvfsd-network --spawner :1.20 /org/gtk/gvfs/exec_spaw/2
+   7632 ved       0.0  0.0 /usr/libexec/gvfsd-dnssd --spawner :1.20 /org/gtk/gvfs/exec_spaw/3
+   4389 ved       0.0  0.0 /usr/libexec/gsd-smartcard
+   4412 ved       0.0  0.0 /usr/libexec/gsd-disk-utility-notify
+   1899 root      0.0  0.0 /usr/sbin/thermald --systemd --dbus-enable --adaptive
+   7618 ved       0.0  0.0 /usr/libexec/gvfsd-recent --spawner :1.20 /org/gtk/gvfs/exec_spaw/1
+   4667 ved       0.0  0.0 /usr/libexec/gvfs-afc-volume-monitor
+   7638 ved       0.0  0.0 /usr/libexec/gvfsd-wsdd --spawner :1.20 /org/gtk/gvfs/exec_spaw/4
+   3959 ved       0.0  0.0 /usr/libexec/gnome-session-init-worker ubuntu
+   1860 message+  0.0  0.0 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   4159 ved       0.0  0.0 /usr/libexec/gvfsd
+   1893 root      0.0  0.0 /usr/libexec/accounts-daemon
+   2101 root      0.0  0.0 /usr/libexec/boltd
+  19902 ved       0.0  0.0 systemctl list-units --type=service --state=running
+   4375 ved       0.0  0.0 /usr/libexec/gsd-rfkill
+   4362 ved       0.0  0.0 /usr/libexec/gsd-keyboard
+   4503 ved       0.0  0.0 /usr/libexec/ibus-dconf
+   4703 ved       0.0  0.0 /usr/libexec/ibus-engine-simple
+   3552 root      0.0  0.0 /usr/libexec/power-profiles-daemon
+   4537 ved       0.0  0.0 /usr/libexec/ibus-portal
+   4680 ved       0.0  0.0 /usr/libexec/gvfs-gphoto2-volume-monitor
+   7705 ved       0.0  0.0 /usr/libexec/ptyxis-agent --socket-fd=3 --rlimit-nofile=1024
+   4254 ved       0.0  0.0 /usr/libexec/at-spi-bus-launcher
+   4145 ved       0.0  0.0 /usr/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr
+   4165 ved       0.0  0.0 /usr/libexec/gvfsd-fuse /run/user/1000/gvfs -f
+   3911 ved       0.0  0.0 /usr/libexec/xdg-document-portal
+   1896 root      0.0  0.0 /usr/libexec/switcheroo-control
+  20991 root      0.0  0.0 /usr/bin/whoopsie-preferences
+   4268 ved       0.0  0.0 /usr/libexec/at-spi2-registryd --use-gnome-session
+   1858 root      0.0  0.0 /usr/libexec/bluetooth/bluetoothd
+   4689 ved       0.0  0.0 /usr/libexec/gvfs-mtp-volume-monitor
+    696 systemd+  0.0  0.0 /usr/lib/systemd/systemd-oomd
+   3808 ved       0.0  0.0 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   4658 ved       0.0  0.0 /usr/libexec/gvfs-goa-volume-monitor
+   4381 ved       0.0  0.0 /usr/libexec/gsd-screensaver-proxy
+   4776 ved       0.0  0.0 /usr/libexec/gvfsd-metadata
+   3924 ved       0.0  0.0 /usr/libexec/xdg-permission-store
+   4878 ved       0.0  0.0 /usr/libexec/dconf-service
+   4147 ved       0.0  0.0 /usr/bin/ssh-agent -D
+   3941 ved       0.0  0.0 /usr/libexec/gdm-wayland-session /usr/bin/gnome-session --session=ubuntu
+   1964 syslog    0.0  0.0 /usr/sbin/rsyslogd -n -iNONE
+   3812 ved       0.0  0.0 /snap/snapd-desktop-integration/387/usr/bin/user-session-helper /snap/snapd-desktop-integration/387/usr/bin/snapd-desktop-integration
+   4146 ved       0.0  0.0 /usr/libexec/gnome-session-ctl --monitor
+  16619 ved       0.0  0.0 /usr/bin/bash --init-file /snap/code/247/usr/share/code/resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
+   3816 ved       0.0  0.0 /usr/bin/pipewire -c filter-chain.conf
+   7730 ved       0.0  0.0 /usr/bin/bash
+   4261 ved       0.0  0.0 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/run/user/1000/at-spi/bus
+  21102 ved       0.0  0.0 ps -eo pid,user,pcpu,pmem,args --sort=-pmem
+   1857 avahi     0.0  0.0 avahi-daemon: running [ved-Mi-NoteBook-Pro.local]
+   7125 ved       0.0  0.0 /snap/chromium/3477/usr/lib/chromium-browser/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --database=/home/ved/snap/chromium/common/chromium/Crash Reports --annotation=channel=snap --annotation=lsb-release=Ubuntu Core 24 --annotation=plat=Linux --annotation=prod=Chrome_Linux --annotation=ver=149.0.7827.196 --initial-client-fd=5 --shared-client-connection
+   3814 ved       0.0  0.0 /usr/bin/mpris-proxy
+   3786 ved       0.0  0.0 (sd-pam)
+   7127 ved       0.0  0.0 /snap/chromium/3477/usr/lib/chromium-browser/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/ved/snap/chromium/common/chromium/Crash Reports --annotation=channel=snap --annotation=lsb-release=Ubuntu Core 24 --annotation=plat=Linux --annotation=prod=Chrome_Linux --annotation=ver=149.0.7827.196 --initial-client-fd=4 --shared-client-connection
+   2381 rtkit     0.0  0.0 /usr/libexec/rtkit-daemon
+   7645 uuidd     0.0  0.0 /usr/sbin/uuidd --socket-activation --cont-clock
+   1895 root      0.0  0.0 /usr/sbin/cron -f -P
+   2019 _chrony   0.0  0.0 /usr/sbin/chronyd -n -F 1
+   8985 ved       0.0  0.0 /snap/code/247/usr/share/code/chrome_crashpad_handler --monitor-self-annotation=ptype=crashpad-handler --no-rate-limit --database=/home/ved/.config/Code/Crashpad --url=appcenter://code?aid=fba07a4d-84bd-4fc8-a125-9640fc8ce171&uid=20f23331-3af1-4052-94c4-250dcba573d8&iid=20f23331-3af1-4052-94c4-250dcba573d8&sid=20f23331-3af1-4052-94c4-250dcba573d8 --annotation=_companyName=Microsoft --annotation=_productName=VSCode --annotation=_version=1.124.0 --annotation=lsb-release=Ubuntu 26.04 LTS --annotation=plat=Linux --annotation=prod=Electron --annotation=ver=42.2.0 --initial-client-fd=48 --shared-client-connection
+  19904 ved       0.0  0.0 pager
+   3932 root      0.0  0.0 fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+  15329 root      0.0  0.0 sleep 3600
+   1859 root      0.0  0.0 /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n -F 1
+   2169 root      0.0  0.0 /bin/sh /snap/cups/1206/scripts/run-cupsd
+   2168 root      0.0  0.0 /bin/sh /snap/cups/1206/scripts/run-cups-browsed
+   1913 avahi     0.0  0.0 avahi-daemon: chroot helper
+   3460 root      0.0  0.0 /bin/sh /snap/cups/1206/scripts/run-cups-browsed
+      2 root      0.0  0.0 [kthreadd]
+      3 root      0.0  0.0 [pool_workqueue_release]
+      4 root      0.0  0.0 [kworker/R-rcu_gp]
+      5 root      0.0  0.0 [kworker/R-sync_wq]
+      6 root      0.0  0.0 [kworker/R-kvfree_rcu_reclaim]
+      7 root      0.0  0.0 [kworker/R-slub_flushwq]
+      8 root      0.0  0.0 [kworker/R-netns]
+     10 root      0.0  0.0 [kworker/0:0H-kblockd]
+     13 root      0.0  0.0 [kworker/R-mm_percpu_wq]
+     14 root      0.0  0.0 [ksoftirqd/0]
+     15 root      0.0  0.0 [rcu_preempt]
+     16 root      0.0  0.0 [rcu_exp_par_gp_kthread_worker/0]
+     17 root      0.0  0.0 [rcu_exp_gp_kthread_worker]
+     18 root      0.0  0.0 [migration/0]
+     19 root      0.0  0.0 [kprobe-optimizer]
+     20 root      0.0  0.0 [idle_inject/0]
+     21 root      0.0  0.0 [cpuhp/0]
+     22 root      0.0  0.0 [cpuhp/1]
+     23 root      0.0  0.0 [idle_inject/1]
+     24 root      0.0  0.0 [migration/1]
+     25 root      0.0  0.0 [ksoftirqd/1]
+     27 root      0.0  0.0 [kworker/1:0H-kblockd]
+     28 root      0.0  0.0 [cpuhp/2]
+     29 root      0.0  0.0 [idle_inject/2]
+     30 root      0.0  0.0 [migration/2]
+     31 root      0.0  0.0 [ksoftirqd/2]
+     33 root      0.0  0.0 [kworker/2:0H-kblockd]
+     34 root      0.0  0.0 [cpuhp/3]
+     35 root      0.0  0.0 [idle_inject/3]
+     36 root      0.0  0.0 [migration/3]
+     37 root      0.0  0.0 [ksoftirqd/3]
+     39 root      0.0  0.0 [kworker/3:0H-kblockd]
+     40 root      0.0  0.0 [cpuhp/4]
+     41 root      0.0  0.0 [idle_inject/4]
+     42 root      0.0  0.0 [migration/4]
+     43 root      0.0  0.0 [ksoftirqd/4]
+     45 root      0.0  0.0 [kworker/4:0H-kblockd]
+     46 root      0.0  0.0 [cpuhp/5]
+     47 root      0.0  0.0 [idle_inject/5]
+     48 root      0.0  0.0 [migration/5]
+     49 root      0.0  0.0 [ksoftirqd/5]
+     51 root      0.0  0.0 [kworker/5:0H-kblockd]
+     52 root      0.0  0.0 [cpuhp/6]
+     53 root      0.0  0.0 [idle_inject/6]
+     54 root      0.0  0.0 [migration/6]
+     55 root      0.0  0.0 [ksoftirqd/6]
+     57 root      0.0  0.0 [kworker/6:0H-kblockd]
+     58 root      0.0  0.0 [cpuhp/7]
+     59 root      0.0  0.0 [idle_inject/7]
+     60 root      0.0  0.0 [migration/7]
+     61 root      0.0  0.0 [ksoftirqd/7]
+     63 root      0.0  0.0 [kworker/7:0H-kblockd]
+     64 root      0.0  0.0 [kdevtmpfs]
+     65 root      0.0  0.0 [kworker/R-inet_frag_wq]
+     66 root      0.0  0.0 [rcu_tasks_kthread]
+     67 root      0.0  0.0 [rcu_tasks_rude_kthread]
+     68 root      0.0  0.0 [kauditd]
+     69 root      0.0  0.0 [khungtaskd]
+     70 root      0.0  0.0 [oom_reaper]
+     73 root      0.0  0.0 [kworker/R-writeback]
+     74 root      0.0  0.0 [kcompactd0]
+     75 root      0.0  0.0 [ksmd]
+     76 root      0.0  0.0 [khugepaged]
+     77 root      0.0  0.0 [kworker/R-kblockd]
+     78 root      0.0  0.0 [kworker/R-blkcg_punt_bio]
+     79 root      0.0  0.0 [kworker/R-kintegrityd]
+     81 root      0.0  0.0 [irq/9-acpi]
+     84 root      0.0  0.0 [kworker/R-tpm_dev_wq]
+     85 root      0.0  0.0 [kworker/R-ata_sff]
+     86 root      0.0  0.0 [kworker/R-md_bitmap]
+     87 root      0.0  0.0 [kworker/R-md_llbitmap_io]
+     88 root      0.0  0.0 [kworker/R-md_llbitmap_unplug]
+     89 root      0.0  0.0 [kworker/R-md]
+     90 root      0.0  0.0 [kworker/R-edac-poller]
+     91 root      0.0  0.0 [kworker/R-devfreq_wq]
+     94 root      0.0  0.0 [watchdogd]
+     96 root      0.0  0.0 [kworker/R-quota_events_unbound]
+     97 root      0.0  0.0 [kswapd0]
+     98 root      0.0  0.0 [ecryptfs-kthread]
+     99 root      0.0  0.0 [kworker/R-kthrotld]
+    100 root      0.0  0.0 [irq/123-pciehp]
+    101 root      0.0  0.0 [kworker/R-acpi_thermal_pm]
+    103 root      0.0  0.0 [hwrng]
+    104 root      0.0  0.0 [kworker/R-mld]
+    105 root      0.0  0.0 [kworker/R-ipv6_addrconf]
+    106 root      0.0  0.0 [kworker/R-kstrp]
+    122 root      0.0  0.0 [kworker/R-charger_manager]
+    392 root      0.0  0.0 [kworker/R-nvme-wq]
+    393 root      0.0  0.0 [kworker/R-nvme-reset-wq]
+    394 root      0.0  0.0 [kworker/R-nvme-delete-wq]
+    395 root      0.0  0.0 [kworker/R-nvme-auth-wq]
+    397 root      0.3  0.0 [irq/118-GXT7863:00]
+    423 root      0.0  0.0 [kworker/3:1H-i915_cleanup]
+    424 root      0.0  0.0 [kworker/R-USBC000:00-con1]
+    425 root      0.0  0.0 [kworker/4:1H-i915_cleanup]
+    431 root      0.0  0.0 [kworker/R-USBC000:00-con2]
+    432 root      0.0  0.0 [jbd2/nvme0n1p2-8]
+    433 root      0.0  0.0 [kworker/R-ext4-rsv-conversion]
+    473 root      0.0  0.0 [kworker/5:1H-kblockd]
+    611 root      0.0  0.0 [kworker/6:1H-i915_cleanup]
+    691 root      0.0  0.0 [kworker/7:1H-kblockd]
+    695 root      0.0  0.0 [kworker/2:1H-i915_cleanup]
+    708 root      0.0  0.0 [psimon]
+    767 root      0.0  0.0 [kworker/R-cfg80211]
+    778 root      0.0  0.0 [irq/166-mei_me]
+    792 root      0.0  0.0 [irq/167-iwlwifi:default_queue]
+    793 root      0.0  0.0 [irq/168-iwlwifi:queue_1]
+    794 root      0.0  0.0 [irq/169-iwlwifi:queue_2]
+    795 root      0.0  0.0 [irq/170-iwlwifi:queue_3]
+    796 root      0.0  0.0 [irq/171-iwlwifi:queue_4]
+    797 root      0.0  0.0 [irq/172-iwlwifi:queue_5]
+    798 root      0.0  0.0 [irq/173-iwlwifi:queue_6]
+    799 root      0.0  0.0 [irq/174-iwlwifi:queue_7]
+    800 root      0.0  0.0 [irq/175-iwlwifi:queue_8]
+    801 root      0.0  0.0 [irq/176-iwlwifi:exception]
+    977 root      0.0  0.0 [kworker/R-ttm]
+    988 root      0.0  0.0 [card1-crtc0]
+    989 root      0.0  0.0 [card1-crtc1]
+    990 root      0.0  0.0 [card1-crtc2]
+    991 root      0.0  0.0 [card1-crtc3]
+   1007 root      0.0  0.0 [kworker/1:1H-i915_cleanup]
+   1008 root      0.0  0.0 [kworker/0:1H-i915_cleanup]
+   1020 root      0.0  0.0 [kworker/u32:8-events_unbound]
+   1062 root      0.0  0.0 [kworker/5:3-i915-unordered]
+   1602 root      0.0  0.0 [irq/178-AudioDSP]
+   2758 root      0.0  0.0 [krfcommd]
+   9584 root      0.0  0.0 [kworker/u32:0-events_unbound]
+  13595 root      0.2  0.0 [kworker/3:1-i915-unordered]
+  13915 root      0.0  0.0 [psimon]
+  14374 root      0.0  0.0 [kworker/4:2-mm_percpu_wq]
+  16190 root      0.1  0.0 [kworker/u33:3-rb_allocator]
+  16493 root      0.0  0.0 [kworker/2:0-mm_percpu_wq]
+  16876 root      0.0  0.0 [kworker/1:2-mm_percpu_wq]
+  17383 root      0.0  0.0 [kworker/7:3-i915-unordered]
+  18170 root      0.1  0.0 [kworker/u33:0-i915_flip]
+  18894 root      0.0  0.0 [kworker/0:3-events]
+  19115 root      0.0  0.0 [kworker/2:2-events]
+  19173 root      0.0  0.0 [kworker/6:2-events]
+  19402 root      0.0  0.0 [kworker/u32:2-events_unbound]
+  19827 root      0.0  0.0 [kworker/0:2-events]
+  19866 root      0.0  0.0 [kworker/6:0-events]
+  19873 root      0.0  0.0 [kworker/4:1-events]
+  19960 root      0.0  0.0 [kworker/5:0-cgroup_free]
+  20035 root      0.3  0.0 [kworker/3:2-i915-unordered]
+  20106 root      0.0  0.0 [kworker/7:0-i915-unordered]
+  20255 root      0.0  0.0 [kworker/1:0-i915-unordered]
+  20459 root      0.0  0.0 [kworker/3:0-cgroup_free]
+  20579 root      0.0  0.0 [kworker/u32:1-ipv6_addrconf]
+  20768 root      0.0  0.0 [kworker/5:1-events]
+  20782 root      0.0  0.0 [kworker/0:0-events_freezable]
+  20862 root      0.0  0.0 [kworker/u32:3-efi_rts_wq]
+  20910 root      0.0  0.0 [kworker/4:0-events]
+  21010 root      0.0  0.0 [kworker/2:1]
+  21015 root      0.0  0.0 [kworker/1:1-mm_percpu_wq]
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:23
+
+Module : NETWORK
+
+Command :
+netstat -tunap
+
+Exit Code : 0
+
+Duration : 0.01 sec
+
+STDOUT
+----------------------------------------
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 127.0.0.53:53           0.0.0.0:*               LISTEN      -                   
+tcp        0      0 127.0.0.54:53           0.0.0.0:*               LISTEN      -                   
+tcp        0      0 127.0.0.1:631           0.0.0.0:*               LISTEN      -                   
+tcp6       0      0 ::1:631                 :::*                    LISTEN      -                   
+tcp6       0      0 2409:40c4:2194:86:34784 2606:4700:9ae2:7cbc:443 ESTABLISHED 9585/codex          
+tcp6       0      0 2409:40c4:2194:86:50108 2606:4700:9ae2:7cbc:443 ESTABLISHED 9585/codex          
+tcp6       0      0 2409:40c4:2194:86:48040 2606:4700:9ae1:d8b7:443 ESTABLISHED 7208/renderD128 --c 
+tcp6       0      0 2409:40c4:2194:86:48394 2606:4700:9ae2:7cbc:443 ESTABLISHED 7208/renderD128 --c 
+tcp6       0      0 2409:40c4:2194:86:59670 2404:6800:4013:813::443 ESTABLISHED 7208/renderD128 --c 
+tcp6       0      0 2409:40c4:2194:86:46304 64:ff9b::3368:ffc:443   ESTABLISHED 9002/Code --standar 
+tcp6       0      0 2409:40c4:2194:86:48256 2606:4700:9ae2:7cbc:443 TIME_WAIT   -                   
+udp        0      0 0.0.0.0:56785           0.0.0.0:*                           7643/python3        
+udp        0      0 127.0.0.54:53           0.0.0.0:*                           -                   
+udp        0      0 127.0.0.53:53           0.0.0.0:*                           -                   
+udp        0      0 10.78.165.162:68        10.78.165.103:67        ESTABLISHED -                   
+udp        0      0 127.0.0.1:323           0.0.0.0:*                           -                   
+udp        0      0 10.78.165.162:3702      0.0.0.0:*                           7643/python3        
+udp        0      0 239.255.255.250:3702    0.0.0.0:*                           7643/python3        
+udp        0      0 224.0.0.251:5353        0.0.0.0:*                           7023/chrome --passw 
+udp        0      0 224.0.0.251:5353        0.0.0.0:*                           7208/renderD128 --c 
+udp        0      0 0.0.0.0:5353            0.0.0.0:*                           -                   
+udp6       0      0 ::1:323                 :::*                                -                   
+udp6       0      0 :::42649                :::*                                7643/python3        
+udp6       0      0 fe80::3ae9:aa1c:90:3702 :::*                                7643/python3        
+udp6       0      0 ff02::c:3702            :::*                                7643/python3        
+udp6       0      0 :::5353                 :::*                                -
+
+STDERR
+----------------------------------------
+(Not all processes could be identified, non-owned process info
+ will not be shown, you would have to be root to see it all.)
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:23
+
+Module : NETWORK
+
+Command :
+ss -tunap
+
+Exit Code : 0
+
+Duration : 0.02 sec
+
+STDOUT
+----------------------------------------
+Netid State     Recv-Q Send-Q                             Local Address:Port                              Peer Address:PortProcess                            
+udp   UNCONN    0      0                                        0.0.0.0:56785                                  0.0.0.0:*    users:(("python3",pid=7643,fd=9)) 
+udp   UNCONN    0      0                                     127.0.0.54:53                                     0.0.0.0:*                                      
+udp   UNCONN    0      0                                  127.0.0.53%lo:53                                     0.0.0.0:*                                      
+udp   ESTAB     0      0                        10.78.165.162%wlp0s20f3:68                               10.78.165.103:67                                     
+udp   UNCONN    0      0                                      127.0.0.1:323                                    0.0.0.0:*                                      
+udp   UNCONN    0      0                                  10.78.165.162:3702                                   0.0.0.0:*    users:(("python3",pid=7643,fd=10))
+udp   UNCONN    0      0                                239.255.255.250:3702                                   0.0.0.0:*    users:(("python3",pid=7643,fd=8)) 
+udp   UNCONN    0      0                                    224.0.0.251:5353                                   0.0.0.0:*    users:(("chrome",pid=7023,fd=271))
+udp   UNCONN    0      0                                    224.0.0.251:5353                                   0.0.0.0:*    users:(("chrome",pid=7208,fd=222))
+udp   UNCONN    0      0                                        0.0.0.0:5353                                   0.0.0.0:*                                      
+udp   UNCONN    0      0                                          [::1]:323                                       [::]:*                                      
+udp   UNCONN    0      0                                              *:42649                                        *:*    users:(("python3",pid=7643,fd=12))
+udp   UNCONN    0      0          [fe80::3ae9:aa1c:9014:336c]%wlp0s20f3:3702                                      [::]:*    users:(("python3",pid=7643,fd=13))
+udp   UNCONN    0      0                            [ff02::c]%wlp0s20f3:3702                                      [::]:*    users:(("python3",pid=7643,fd=11))
+udp   UNCONN    0      0                                           [::]:5353                                      [::]:*                                      
+tcp   LISTEN    0      4096                               127.0.0.53%lo:53                                     0.0.0.0:*                                      
+tcp   LISTEN    0      4096                                  127.0.0.54:53                                     0.0.0.0:*                                      
+tcp   LISTEN    0      4096                                   127.0.0.1:631                                    0.0.0.0:*                                      
+tcp   LISTEN    0      4096                                       [::1]:631                                       [::]:*                                      
+tcp   ESTAB     0      0      [2409:40c4:2194:868d:172b:fa9c:980c:873e]:34784 [2606:4700:9ae2:7cbc:c264:a7c:5ff2:75c4]:443  users:(("codex",pid=9585,fd=27))  
+tcp   ESTAB     0      0      [2409:40c4:2194:868d:172b:fa9c:980c:873e]:50108 [2606:4700:9ae2:7cbc:c2d9:a7c:5ff2:75c4]:443  users:(("codex",pid=9585,fd=29))  
+tcp   ESTAB     0      0      [2409:40c4:2194:868d:172b:fa9c:980c:873e]:48040 [2606:4700:9ae1:d8b7:9ad9:a82:ccf5:ac50]:443  users:(("chrome",pid=7208,fd=59)) 
+tcp   ESTAB     0      0      [2409:40c4:2194:868d:172b:fa9c:980c:873e]:48394 [2606:4700:9ae2:7cbc:c2d7:a7b:5ff2:75c4]:443  users:(("chrome",pid=7208,fd=41)) 
+tcp   ESTAB     0      0      [2409:40c4:2194:868d:172b:fa9c:980c:873e]:59670                 [2404:6800:4013:813::bc]:443  users:(("chrome",pid=7208,fd=24)) 
+tcp   ESTAB     0      0      [2409:40c4:2194:868d:172b:fa9c:980c:873e]:46304                      [64:ff9b::3368:ffc]:443  users:(("code",pid=9002,fd=25))   
+tcp   TIME-WAIT 0      0      [2409:40c4:2194:868d:172b:fa9c:980c:873e]:48256 [2606:4700:9ae2:7cbc:c2d9:a7b:5ff2:75c4]:443
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:23
+
+Module : NETWORK
+
+Command :
+ip -o addr
+
+Exit Code : 0
+
+Duration : 0.00 sec
+
+STDOUT
+----------------------------------------
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+1: lo    inet6 ::1/128 scope host noprefixroute \       valid_lft forever preferred_lft forever
+2: wlp0s20f3    inet 10.78.165.162/24 brd 10.78.165.255 scope global dynamic noprefixroute wlp0s20f3\       valid_lft 2435sec preferred_lft 2435sec
+2: wlp0s20f3    inet6 2409:40c4:2194:868d:766a:f703:cb13:d675/64 scope global dynamic mngtmpaddr noprefixroute \       valid_lft 6844sec preferred_lft 6844sec
+2: wlp0s20f3    inet6 2409:40c4:2194:868d:172b:fa9c:980c:873e/64 scope global temporary dynamic \       valid_lft 6844sec preferred_lft 6844sec
+2: wlp0s20f3    inet6 2409:40c4:2108:f46f:903b:bff8:3aa1:89e5/64 scope global deprecated dynamic mngtmpaddr noprefixroute \       valid_lft 2654sec preferred_lft 0sec
+2: wlp0s20f3    inet6 fe80::3ae9:aa1c:9014:336c/64 scope link noprefixroute \       valid_lft forever preferred_lft forever
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:23
+
+Module : NETWORK
+
+Command :
+ip route
+
+Exit Code : 0
+
+Duration : 0.00 sec
+
+STDOUT
+----------------------------------------
+default via 10.78.165.103 dev wlp0s20f3 proto dhcp src 10.78.165.162 metric 600 
+10.78.165.0/24 dev wlp0s20f3 proto kernel scope link src 10.78.165.162 metric 600
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:23
+
+Module : NETWORK
+
+Command :
+getent hosts example.com
+
+Exit Code : 0
+
+Duration : 0.00 sec
+
+STDOUT
+----------------------------------------
+2606:4700:9ae5:72db:f2d7:a7c:ef6b:ff98 example.com
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:23
+
+Module : NETWORK
+
+Command :
+ping -c 3 -W 2 8.8.8.8
+
+Exit Code : 0
+
+Duration : 2.06 sec
+
+STDOUT
+----------------------------------------
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=113 time=87.4 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=113 time=56.5 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=113 time=54.9 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 54.938/66.254/87.353/14.932 ms
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:25
+
+Module : SERVICES
+
+Command :
+systemctl is-active mysqld
+
+Exit Code : 4
+
+Duration : 0.01 sec
+
+STDOUT
+----------------------------------------
+inactive
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:25
+
+Module : SERVICES
+
+Command :
+systemctl is-enabled mysqld
+
+Exit Code : 4
+
+Duration : 0.01 sec
+
+STDOUT
+----------------------------------------
+not-found
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:25
+
+Module : SERVICES
+
+Command :
+pgrep -a mysqld
+
+Exit Code : 1
+
+Duration : 0.02 sec
+
+STDOUT
+----------------------------------------
+
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:25
+
+Module : SERVICES
+
+Command :
+systemctl is-active rundeckd
+
+Exit Code : 4
+
+Duration : 0.00 sec
+
+STDOUT
+----------------------------------------
+inactive
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:25
+
+Module : SERVICES
+
+Command :
+systemctl is-enabled rundeckd
+
+Exit Code : 4
+
+Duration : 0.00 sec
+
+STDOUT
+----------------------------------------
+not-found
+
+STDERR
+----------------------------------------
+
+
+=================================================
+
+=================================================
+Timestamp : 2026-06-30 00:24:25
+
+Module : SERVICES
+
+Command :
+pgrep -a rundeckd
+
+Exit Code : 1
+
+Duration : 0.01 sec
+
+STDOUT
+----------------------------------------
+
+
+STDERR
+----------------------------------------
+
+
+=================================================
+

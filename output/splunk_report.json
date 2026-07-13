@@ -1,0 +1,26 @@
+{
+    "success": true,
+    "results": [
+        {
+            "distinct_SYSTEM_ID": [
+                "AAP",
+                "AEP",
+                "APP",
+                "ASP",
+                "P12",
+                "X2P"
+            ],
+            "distinct_SYSTEM_ID_count": "6",
+            "sap_sapt_status": "Data Available",
+            "sap_sapt_count": "1584061",
+            "batch_monitoring_status": "Data Not Available",
+            "batch_monitoring_count": "0",
+            "acn_ticket_default_status": "Data Available",
+            "acn_ticket_default_count": "7732",
+            "sap_hana_service_status": "Data Available",
+            "sap_hana_service_count_M1P": "0",
+            "sap_hana_service_count_F1P": "2399"
+        }
+    ],
+    "error": null
+}

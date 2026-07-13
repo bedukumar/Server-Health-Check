@@ -1,0 +1,679 @@
+{
+  "schema_version": "1.0",
+  "report_time": "2026-06-30T00:24:25",
+  "hostname": "ved-Mi-NoteBook-Pro",
+  "summary": {
+    "overall_status": "Critical",
+    "plain_english": "Some areas need attention.",
+    "needs_attention": [
+      "Disk: Disk usage needs attention.",
+      "mysqld: mysqld is not running.",
+      "rundeckd: rundeckd is not running."
+    ],
+    "red_list_count": 1,
+    "services_checked": [
+      "mysqld",
+      "rundeckd"
+    ]
+  },
+  "cpu_health": {
+    "status": "Healthy",
+    "message": "CPU usage is normal at 4.0%.",
+    "current_usage_percent": 4.0,
+    "model": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+    "cores": {
+      "logical": 8,
+      "physical": 4
+    },
+    "architecture": "x86_64",
+    "load_average": [
+      0.60546875,
+      0.66162109375,
+      0.63134765625
+    ],
+    "command_used": "lscpu"
+  },
+  "ram_health": {
+    "status": "Healthy",
+    "message": "RAM usage is normal at 33.72%.",
+    "current_usage_percent": 33.72,
+    "total": "14.9 GB",
+    "used": "5.0 GB",
+    "available": "9.9 GB",
+    "swap_usage_percent": 0.0,
+    "command_used": "free -h",
+    "free_h_summary": [
+      "               total        used        free      shared  buff/cache   available",
+      "Mem:            14Gi       5.0Gi       5.6Gi       1.9Gi       6.5Gi       9.9Gi",
+      "Swap:          4.0Gi          0B       4.0Gi"
+    ]
+  },
+  "disk_health": {
+    "status": "Critical",
+    "message": "Disk usage needs attention.",
+    "mount_points": [
+      {
+        "filesystem": "tmpfs",
+        "max_allocated_size": "3.0G",
+        "current_used": "4.1M",
+        "available": "3.0G",
+        "usage_percent": 1,
+        "mount_point": "/run",
+        "mounted_on": "/run"
+      },
+      {
+        "filesystem": "/dev/nvme0n1p2",
+        "max_allocated_size": "468G",
+        "current_used": "31G",
+        "available": "414G",
+        "usage_percent": 7,
+        "mount_point": "/",
+        "mounted_on": "/"
+      },
+      {
+        "filesystem": "tmpfs",
+        "max_allocated_size": "7.5G",
+        "current_used": "115M",
+        "available": "7.4G",
+        "usage_percent": 2,
+        "mount_point": "/dev/shm",
+        "mounted_on": "/dev/shm"
+      },
+      {
+        "filesystem": "efivarfs",
+        "max_allocated_size": "184K",
+        "current_used": "162K",
+        "available": "18K",
+        "usage_percent": 91,
+        "mount_point": "/sys/firmware/efi/efivars",
+        "mounted_on": "/sys/firmware/efi/efivars"
+      },
+      {
+        "filesystem": "none",
+        "max_allocated_size": "1.0M",
+        "current_used": "0",
+        "available": "1.0M",
+        "usage_percent": 0,
+        "mount_point": "/run/credentials/systemd-journald.service",
+        "mounted_on": "/run/credentials/systemd-journald.service"
+      },
+      {
+        "filesystem": "none",
+        "max_allocated_size": "1.0M",
+        "current_used": "0",
+        "available": "1.0M",
+        "usage_percent": 0,
+        "mount_point": "/run/credentials/systemd-resolved.service",
+        "mounted_on": "/run/credentials/systemd-resolved.service"
+      },
+      {
+        "filesystem": "/dev/nvme0n1p1",
+        "max_allocated_size": "1.1G",
+        "current_used": "6.4M",
+        "available": "1.1G",
+        "usage_percent": 1,
+        "mount_point": "/boot/efi",
+        "mounted_on": "/boot/efi"
+      },
+      {
+        "filesystem": "tmpfs",
+        "max_allocated_size": "7.5G",
+        "current_used": "3.2M",
+        "available": "7.5G",
+        "usage_percent": 1,
+        "mount_point": "/tmp",
+        "mounted_on": "/tmp"
+      },
+      {
+        "filesystem": "tmpfs",
+        "max_allocated_size": "1.5G",
+        "current_used": "112K",
+        "available": "1.5G",
+        "usage_percent": 1,
+        "mount_point": "/run/user/1000",
+        "mounted_on": "/run/user/1000"
+      }
+    ],
+    "red_list_mount_points_over_60_percent": [
+      {
+        "filesystem": "efivarfs",
+        "max_allocated_size": "184K",
+        "current_used": "162K",
+        "available": "18K",
+        "usage_percent": 91,
+        "mount_point": "/sys/firmware/efi/efivars",
+        "mounted_on": "/sys/firmware/efi/efivars"
+      }
+    ],
+    "command_used": "df -kh"
+  },
+  "network_health": {
+    "status": "Healthy",
+    "message": "Network checks look okay.",
+    "dns_resolution": true,
+    "internet_ping": true,
+    "internet_latency_ms": 54.938,
+    "packet_loss_percent": 0.0,
+    "default_gateway": "10.78.165.103",
+    "interfaces": {
+      "lo": {
+        "ipv4": [
+          "127.0.0.1"
+        ],
+        "ipv6": [
+          "::1"
+        ],
+        "mac": "00:00:00:00:00:00"
+      },
+      "wlp0s20f3": {
+        "ipv4": [
+          "10.78.165.162"
+        ],
+        "ipv6": [
+          "2409:40c4:2194:868d:766a:f703:cb13:d675",
+          "2409:40c4:2194:868d:172b:fa9c:980c:873e",
+          "2409:40c4:2108:f46f:903b:bff8:3aa1:89e5",
+          "fe80::3ae9:aa1c:9014:336c"
+        ],
+        "mac": "00:91:9e:46:14:19"
+      }
+    },
+    "tcp_state_counts": {
+      "ESTABLISHED": 6,
+      "LISTEN": 4,
+      "TIME_WAIT": 1
+    },
+    "udp_state_counts": {
+      "UNCONN": 15
+    },
+    "active_connections_sample": [
+      {
+        "protocol": "tcp",
+        "local_address": "127.0.0.53:53",
+        "local_port": 53,
+        "remote_address": "0.0.0.0:*",
+        "state": "LISTEN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "tcp",
+        "local_address": "127.0.0.54:53",
+        "local_port": 53,
+        "remote_address": "0.0.0.0:*",
+        "state": "LISTEN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "tcp",
+        "local_address": "127.0.0.1:631",
+        "local_port": 631,
+        "remote_address": "0.0.0.0:*",
+        "state": "LISTEN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "tcp6",
+        "local_address": "::1:631",
+        "local_port": 631,
+        "remote_address": ":::*",
+        "state": "LISTEN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "tcp6",
+        "local_address": "2409:40c4:2194:86:34784",
+        "local_port": 34784,
+        "remote_address": "2606:4700:9ae2:7cbc:443",
+        "state": "ESTABLISHED",
+        "pid": 9585,
+        "process": "codex"
+      },
+      {
+        "protocol": "tcp6",
+        "local_address": "2409:40c4:2194:86:50108",
+        "local_port": 50108,
+        "remote_address": "2606:4700:9ae2:7cbc:443",
+        "state": "ESTABLISHED",
+        "pid": 9585,
+        "process": "codex"
+      },
+      {
+        "protocol": "tcp6",
+        "local_address": "2409:40c4:2194:86:48040",
+        "local_port": 48040,
+        "remote_address": "2606:4700:9ae1:d8b7:443",
+        "state": "ESTABLISHED",
+        "pid": 7208,
+        "process": "renderD128"
+      },
+      {
+        "protocol": "tcp6",
+        "local_address": "2409:40c4:2194:86:48394",
+        "local_port": 48394,
+        "remote_address": "2606:4700:9ae2:7cbc:443",
+        "state": "ESTABLISHED",
+        "pid": 7208,
+        "process": "renderD128"
+      },
+      {
+        "protocol": "tcp6",
+        "local_address": "2409:40c4:2194:86:59670",
+        "local_port": 59670,
+        "remote_address": "2404:6800:4013:813::443",
+        "state": "ESTABLISHED",
+        "pid": 7208,
+        "process": "renderD128"
+      },
+      {
+        "protocol": "tcp6",
+        "local_address": "2409:40c4:2194:86:46304",
+        "local_port": 46304,
+        "remote_address": "64:ff9b::3368:ffc:443",
+        "state": "ESTABLISHED",
+        "pid": 9002,
+        "process": "Code"
+      },
+      {
+        "protocol": "tcp6",
+        "local_address": "2409:40c4:2194:86:48256",
+        "local_port": 48256,
+        "remote_address": "2606:4700:9ae2:7cbc:443",
+        "state": "TIME_WAIT",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp",
+        "local_address": "0.0.0.0:56785",
+        "local_port": 56785,
+        "remote_address": "0.0.0.0:*",
+        "state": "UNCONN",
+        "pid": 7643,
+        "process": "python3"
+      },
+      {
+        "protocol": "udp",
+        "local_address": "127.0.0.54:53",
+        "local_port": 53,
+        "remote_address": "0.0.0.0:*",
+        "state": "UNCONN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp",
+        "local_address": "127.0.0.53:53",
+        "local_port": 53,
+        "remote_address": "0.0.0.0:*",
+        "state": "UNCONN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp",
+        "local_address": "10.78.165.162:68",
+        "local_port": 68,
+        "remote_address": "10.78.165.103:67",
+        "state": "UNCONN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp",
+        "local_address": "127.0.0.1:323",
+        "local_port": 323,
+        "remote_address": "0.0.0.0:*",
+        "state": "UNCONN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp",
+        "local_address": "10.78.165.162:3702",
+        "local_port": 3702,
+        "remote_address": "0.0.0.0:*",
+        "state": "UNCONN",
+        "pid": 7643,
+        "process": "python3"
+      },
+      {
+        "protocol": "udp",
+        "local_address": "239.255.255.250:3702",
+        "local_port": 3702,
+        "remote_address": "0.0.0.0:*",
+        "state": "UNCONN",
+        "pid": 7643,
+        "process": "python3"
+      },
+      {
+        "protocol": "udp",
+        "local_address": "224.0.0.251:5353",
+        "local_port": 5353,
+        "remote_address": "0.0.0.0:*",
+        "state": "UNCONN",
+        "pid": 7023,
+        "process": "chrome"
+      },
+      {
+        "protocol": "udp",
+        "local_address": "224.0.0.251:5353",
+        "local_port": 5353,
+        "remote_address": "0.0.0.0:*",
+        "state": "UNCONN",
+        "pid": 7208,
+        "process": "renderD128"
+      }
+    ],
+    "listening_ports": [
+      {
+        "protocol": "tcp",
+        "local_address": "127.0.0.53:53",
+        "port": 53,
+        "state": "LISTEN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "tcp",
+        "local_address": "127.0.0.54:53",
+        "port": 53,
+        "state": "LISTEN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "tcp",
+        "local_address": "127.0.0.1:631",
+        "port": 631,
+        "state": "LISTEN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "tcp6",
+        "local_address": "::1:631",
+        "port": 631,
+        "state": "LISTEN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp",
+        "local_address": "0.0.0.0:56785",
+        "port": 56785,
+        "state": "UNCONN",
+        "pid": 7643,
+        "process": "python3"
+      },
+      {
+        "protocol": "udp",
+        "local_address": "127.0.0.54:53",
+        "port": 53,
+        "state": "UNCONN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp",
+        "local_address": "127.0.0.53:53",
+        "port": 53,
+        "state": "UNCONN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp",
+        "local_address": "10.78.165.162:68",
+        "port": 68,
+        "state": "UNCONN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp",
+        "local_address": "127.0.0.1:323",
+        "port": 323,
+        "state": "UNCONN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp",
+        "local_address": "10.78.165.162:3702",
+        "port": 3702,
+        "state": "UNCONN",
+        "pid": 7643,
+        "process": "python3"
+      },
+      {
+        "protocol": "udp",
+        "local_address": "239.255.255.250:3702",
+        "port": 3702,
+        "state": "UNCONN",
+        "pid": 7643,
+        "process": "python3"
+      },
+      {
+        "protocol": "udp",
+        "local_address": "224.0.0.251:5353",
+        "port": 5353,
+        "state": "UNCONN",
+        "pid": 7023,
+        "process": "chrome"
+      },
+      {
+        "protocol": "udp",
+        "local_address": "224.0.0.251:5353",
+        "port": 5353,
+        "state": "UNCONN",
+        "pid": 7208,
+        "process": "renderD128"
+      },
+      {
+        "protocol": "udp",
+        "local_address": "0.0.0.0:5353",
+        "port": 5353,
+        "state": "UNCONN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp6",
+        "local_address": "::1:323",
+        "port": 323,
+        "state": "UNCONN",
+        "pid": null,
+        "process": null
+      },
+      {
+        "protocol": "udp6",
+        "local_address": ":::42649",
+        "port": 42649,
+        "state": "UNCONN",
+        "pid": 7643,
+        "process": "python3"
+      },
+      {
+        "protocol": "udp6",
+        "local_address": "fe80::3ae9:aa1c:90:3702",
+        "port": 3702,
+        "state": "UNCONN",
+        "pid": 7643,
+        "process": "python3"
+      },
+      {
+        "protocol": "udp6",
+        "local_address": "ff02::c:3702",
+        "port": 3702,
+        "state": "UNCONN",
+        "pid": 7643,
+        "process": "python3"
+      },
+      {
+        "protocol": "udp6",
+        "local_address": ":::5353",
+        "port": 5353,
+        "state": "UNCONN",
+        "pid": null,
+        "process": null
+      }
+    ],
+    "command_used": "netstat -tunap"
+  },
+  "services_health": {
+    "mysqld": {
+      "status": "Critical",
+      "message": "mysqld is not running.",
+      "service_name": "mysqld",
+      "running": false,
+      "systemd_active_state": "inactive",
+      "systemd_enabled_state": "not-found",
+      "processes": [],
+      "commands_used": [
+        "systemctl is-active mysqld",
+        "systemctl is-enabled mysqld",
+        "pgrep -a mysqld"
+      ]
+    },
+    "rundeckd": {
+      "status": "Critical",
+      "message": "rundeckd is not running.",
+      "service_name": "rundeckd",
+      "running": false,
+      "systemd_active_state": "inactive",
+      "systemd_enabled_state": "not-found",
+      "processes": [],
+      "commands_used": [
+        "systemctl is-active rundeckd",
+        "systemctl is-enabled rundeckd",
+        "pgrep -a rundeckd"
+      ]
+    }
+  },
+  "heavy_processes": {
+    "top_cpu_processes": [
+      {
+        "pid": 21097,
+        "user": "ved",
+        "cpu_percent": 66.6,
+        "memory_percent": 0.1,
+        "command": "python3 main.py"
+      },
+      {
+        "pid": 9710,
+        "user": "ved",
+        "cpu_percent": 13.3,
+        "memory_percent": 2.9,
+        "command": "/snap/code/247/usr/share/code/code --type=renderer --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user..."
+      },
+      {
+        "pid": 9111,
+        "user": "ved",
+        "cpu_percent": 11.6,
+        "memory_percent": 1.2,
+        "command": "/snap/code/247/usr/share/code/code --type=gpu-process --disable-gpu-sandbox --no-sandbox --ozone-platform=x11 --crashpad-handler-pid=8985 --enable-crash-repo..."
+      },
+      {
+        "pid": 19024,
+        "user": "ved",
+        "cpu_percent": 8.4,
+        "memory_percent": 2.4,
+        "command": "/snap/chromium/3477/usr/lib/chromium-browser/chrome --type=renderer --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=en..."
+      },
+      {
+        "pid": 4188,
+        "user": "ved",
+        "cpu_percent": 6.6,
+        "memory_percent": 1.8,
+        "command": "/usr/bin/gnome-shell --mode=ubuntu"
+      }
+    ],
+    "top_ram_processes": [
+      {
+        "pid": 9710,
+        "user": "ved",
+        "cpu_percent": 13.3,
+        "memory_percent": 2.9,
+        "command": "/snap/code/247/usr/share/code/code --type=renderer --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user..."
+      },
+      {
+        "pid": 9095,
+        "user": "ved",
+        "cpu_percent": 5.6,
+        "memory_percent": 2.8,
+        "command": "/snap/code/247/usr/share/code/code --type=renderer --crashpad-handler-pid=8985 --enable-crash-reporter=94bae075-c112-4fdf-b6df-22dd1ecee4b9,no_channel --user..."
+      },
+      {
+        "pid": 19024,
+        "user": "ved",
+        "cpu_percent": 8.4,
+        "memory_percent": 2.4,
+        "command": "/snap/chromium/3477/usr/lib/chromium-browser/chrome --type=renderer --crashpad-handler-pid=7125 --enable-crash-reporter=,snap --change-stack-guard-on-fork=en..."
+      },
+      {
+        "pid": 7023,
+        "user": "ved",
+        "cpu_percent": 1.2,
+        "memory_percent": 2.2,
+        "command": "/snap/chromium/3477/usr/lib/chromium-browser/chrome --password-store=basic --gtk-version=3 --disable-features=TFLiteLanguageDetectionEnabled"
+      },
+      {
+        "pid": 7204,
+        "user": "ved",
+        "cpu_percent": 3.3,
+        "memory_percent": 1.8,
+        "command": "/snap/chromium/3477/usr/lib/chromium-browser/chrome --type=gpu-process --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler..."
+      }
+    ],
+    "note": "Only the heaviest processes are listed."
+  },
+  "commands_run": {
+    "lscpu": {
+      "command": "lscpu",
+      "available": true,
+      "exit_code": 0,
+      "note": "Full stdout/stderr is available in healthcheck.log."
+    },
+    "free_h": {
+      "command": "free -h",
+      "available": true,
+      "exit_code": 0,
+      "note": "Full stdout/stderr is available in healthcheck.log."
+    },
+    "df_kh": {
+      "command": "df -kh",
+      "available": true,
+      "exit_code": 0,
+      "note": "Full stdout/stderr is available in healthcheck.log."
+    },
+    "netstat_tunap": {
+      "command": "netstat -tunap",
+      "available": true,
+      "exit_code": 0,
+      "note": "Full stdout/stderr is available in healthcheck.log."
+    },
+    "ss_tunap_fallback": {
+      "command": "ss -tunap",
+      "available": true,
+      "exit_code": 0,
+      "note": "Full stdout/stderr is available in healthcheck.log."
+    },
+    "systemctl_is_active_mysqld": {
+      "command": "systemctl is-active mysqld",
+      "available": true,
+      "exit_code": 4,
+      "note": "Full stdout/stderr is available in healthcheck.log."
+    },
+    "systemctl_is_active_rundeckd": {
+      "command": "systemctl is-active rundeckd",
+      "available": true,
+      "exit_code": 4,
+      "note": "Full stdout/stderr is available in healthcheck.log."
+    }
+  },
+  "commands_that_could_not_run": []
+}
