@@ -107,6 +107,7 @@ MountPoint
 Notes:
 - mount_point and mounted_on intentionally contain the same value. mounted_on is
   included because it matches the df command wording and is easier for dashboards.
+  saving the color for the day.
 - Any mount with usage_percent > 60 appears in red_list_mount_points_over_60_percent.
 
 NetworkHealth
